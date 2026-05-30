@@ -1,0 +1,20 @@
+workflows:
+  android-apk-build:
+    name: Android APK Build
+    max_build_duration: 10
+    instance_type: mac_mini_m1
+    environment:
+      vars:
+        PACKAGE_NAME: "com.emergency.hide"
+    scripts:
+      - name: Initialize React Native Project
+        script: |
+          npm install -g react-native-cli
+          npx react-native init EmergencyHideApp --version 0.72.0
+          cp App.js EmergencyHideApp/App.js
+          cd EmergencyHideApp && npm install react-native-fs
+      - name: Build Android APK
+        script: |
+          cd EmergencyHideApp/android && ./gradlew assembleRelease
+    artifacts:
+      - EmergencyHideApp/android/app/build/outputs/apk/release/*.apk
